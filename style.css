@@ -61,6 +61,47 @@ nav .home-link { color: var(--green); border-bottom: 2px solid; }
 .github svg { width: 1.15em; }
 nav a:hover, .button:hover, footer a:hover { color: var(--green); border-color: var(--green); }
 
+/* Temporary notice below the navigation */
+.site-status {
+  display: flex;
+  align-items: center;
+  gap: .4rem 1.4rem;
+  margin-top: 1rem;
+  padding: .8rem 1.2rem;
+  background: #071c13;
+  border: 1px solid #176b47;
+  border-radius: .6rem;
+  color: var(--soft);
+  font-size: .9375rem;
+  text-wrap: balance;
+}
+.site-status strong {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: .65rem;
+  color: var(--green);
+  font: 600 .875rem/1.5 ui-monospace, Consolas, monospace;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.site-status strong::before {
+  content: "";
+  flex: 0 0 .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 .15rem rgb(9 245 138 / 10%);
+  animation: status-pulse 2.8s ease-in-out infinite;
+}
+@keyframes status-pulse {
+  50% { box-shadow: 0 0 0 .35rem rgb(9 245 138 / 16%), 0 0 .8rem rgb(9 245 138 / 45%); }
+}
+@media (max-width: 58rem) {
+  .site-status { flex-direction: column; align-items: flex-start; padding: .8rem 1rem; }
+  .site-status strong { font-size: .8125rem; letter-spacing: 0; }
+}
+
 /* Homepage introduction */
 .hero {
   display: grid;
