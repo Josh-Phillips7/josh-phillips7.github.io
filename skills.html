@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040706">
-  <meta name="description" content="Explore Josh Phillips’ IT support skills, Microsoft tools and cyber defence training. Try a PowerShell filter on a sample report.">
+  <meta name="description" content="Explore Josh Phillips’ IT support skills, Microsoft tools and cyber defence training. See how I built a PowerShell script for user offboarding.">
   <title>Skills | Josh Phillips</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="offboarding-demo.js" defer></script>
 </head>
 <body id="top" class="skills-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
         <h1 id="skills-title">Skills<span>.</span></h1>
         <p>When someone says “I can’t sign in”, I start by working out whether the issue affects one account, one device or a whole service.</p>
         <p>I’m an IT Senior Service Desk Analyst with seven years in IT. I’m now building on that troubleshooting experience as I train in cyber defence.</p>
-        <a class="button primary" href="#powershell">Try a PowerShell example
+        <a class="button primary" href="#powershell">See my PowerShell project
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>
         </a>
       </div>
@@ -128,38 +129,107 @@
       </div>
     </section>
 
-    <!-- A self-contained demonstration. All four rows are fictional. -->
-    <section class="skill-section powershell-demo" id="powershell" aria-labelledby="powershell-title">
-      <div class="demo-copy">
-        <h2 id="powershell-title">PowerShell in practice</h2>
-        <p>I use PowerShell in my IT work. Here’s a simple example of how I can narrow down a report to the events that need attention.</p>
-        <p>Switch on <strong>Errors only</strong> to see how <code>Where-Object</code> filters these four fictional events.</p>
-        <a class="skill-link" href="index.html#projects">Explore practice labs <span aria-hidden="true">→</span></a>
+    <!-- Workplace project. The browser demonstration uses fictional records only. -->
+    <section class="skill-section leaver-case" id="powershell" aria-labelledby="powershell-title">
+      <div class="case-story">
+        <div class="case-topic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h8"/></svg> PowerShell project
+        </div>
+        <h2 id="powershell-title">Automating user offboarding</h2>
+        <p>I wrote most of the PowerShell script our service desk uses when someone leaves the organisation. I used online research to help me develop it.</p>
+        <div class="case-timing">
+          <div><strong>15 min</strong>Manual</div>
+          <span aria-hidden="true">→</span>
+          <div><strong>1 min</strong>With PowerShell</div>
+        </div>
+        <p class="case-saving">About 14 minutes saved per account, a 93% reduction in processing time.</p>
+        <h3>Where the analyst makes the decision</h3>
+        <p>The analyst enters a user code and checks the returned name against the leaver request. Two digits in the wrong order can point to someone else. The script waits for confirmation before changing the account.</p>
+        <details class="case-more">
+          <summary>What the script does after confirmation</summary>
+          <ol>
+            <li>Disables the account.</li>
+            <li>Moves it to the organisational unit (OU) for disabled accounts.</li>
+            <li>Sets a deletion date for the account.</li>
+            <li>Clears the manager and direct report relationships.</li>
+            <li>Removes the user from their groups.</li>
+            <li>Resets the password to a randomly generated value.</li>
+          </ol>
+        </details>
+        <details class="case-more">
+          <summary>What I’d improve next</summary>
+          <p>If the lookup fails to find an account, the script displays “User not found”. It has no general error handling or logging yet. I’d add a record of which steps succeeded and clear feedback if a step failed.</p>
+        </details>
       </div>
 
-      <div class="event-report">
-        <input class="sr-only" type="checkbox" id="errors-only" aria-controls="command event-table event-count">
-        <div class="report-bar">
-          <span>Sample report</span>
-          <label for="errors-only">Errors only <span class="filter-switch" aria-hidden="true"></span></label>
+      <div class="leaver-demo" id="leaver-demo" aria-label="Offboarding simulation" role="region" hidden>
+        <div class="walk-head">
+          <span class="walk-label"><span aria-hidden="true"></span>Interactive demo</span>
+          <span class="walk-step" id="walk-step">Step 1 of 3</span>
         </div>
-        <div class="command-line">
-          <span aria-hidden="true">&gt;_</span>
-          <code id="command">$report<span class="when-filtered"> | Where-Object { $_.Level -eq 'Error' }</span></code>
+        <div class="walk-track" aria-hidden="true"><span id="walk-progress"></span></div>
+        <div class="walk-main">
+          <div class="walk-request">
+            <span class="walk-avatar" aria-hidden="true">AM</span>
+            <div><span>Sample leaver request</span><strong>Alex Morgan</strong></div>
+            <code>DEMO-214</code>
+          </div>
+
+          <div id="walk-lookup">
+            <h3 id="lookup-title" tabindex="-1">Look up the account</h3>
+            <p id="digits-hint">Use the last three digits of the sample code.</p>
+            <div class="walk-fields">
+              <label class="walk-input">
+                <span aria-hidden="true">DEMO-</span>
+                <input id="demo-digits" value="214" type="text" inputmode="numeric" maxlength="3" autocomplete="off" spellcheck="false" aria-label="Last three digits of the sample user code" aria-describedby="digits-hint lookup-note">
+              </label>
+              <button class="walk-go" type="button" id="lookup-button">Look up name <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="lookup-note" role="status" aria-live="polite"></p>
+            <button class="walk-alt" type="button" id="try-typo">Try a different name (241)</button>
+            <button class="walk-alt" type="button" id="try-missing">Try an unknown code (999)</button>
+          </div>
+
+          <div id="walk-review" hidden>
+            <h3 id="review-title" tabindex="-1">Check the returned name</h3>
+            <div class="walk-person">
+              <strong id="matched-name"></strong>
+              <code id="matched-code"></code>
+            </div>
+            <div id="walk-match">
+              <p>Compare the name with the request above. The account is still active at this point.</p>
+              <div class="walk-actions">
+                <button type="button" class="walk-go" id="confirm-demo">Confirm name</button>
+                <button type="button" class="walk-back" id="cancel-demo">Cancel</button>
+              </div>
+            </div>
+            <div id="walk-mismatch" hidden>
+              <p><strong>Different name.</strong> The request is for Alex Morgan. This is where the analyst should stop and check the code.</p>
+              <div class="walk-actions">
+                <button type="button" class="walk-back" id="correct-demo">Recheck the code</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="walk-done" hidden>
+            <h3 id="done-title" tabindex="-1">Simulated result for Alex Morgan</h3>
+            <ul class="walk-results" role="list">
+              <li>Account <strong>Disabled</strong></li>
+              <li>Organisational unit <strong>Moved to disabled OU</strong></li>
+              <li>Deletion date <strong>Set</strong></li>
+              <li>Manager and direct reports <strong>Links cleared</strong></li>
+              <li>Group memberships <strong>Removed</strong></li>
+              <li>Password <strong>Reset to a random value</strong></li>
+            </ul>
+            <div class="walk-actions">
+              <button type="button" class="walk-back" id="reset-demo">Start again</button>
+            </div>
+          </div>
         </div>
-        <table id="event-table">
-          <caption class="sr-only">Fictional device events</caption>
-          <thead>
-            <tr><th scope="col">Time</th><th scope="col">Level</th><th scope="col">Event</th></tr>
-          </thead>
-          <tbody>
-            <tr class="info"><td>09:12</td><td>Info</td><td>Device check started</td></tr>
-            <tr class="error"><td>09:13</td><td>Error</td><td>Update failed to install</td></tr>
-            <tr class="info"><td>09:14</td><td>Info</td><td>Backup completed</td></tr>
-            <tr class="error"><td>09:15</td><td>Error</td><td>File sync timed out</td></tr>
-          </tbody>
-        </table>
-        <p role="status" aria-live="polite" aria-atomic="true" id="event-count"><span class="when-all">Showing all 4 events</span><span class="when-filtered">Showing 2 of 4 events</span></p>
+        <div class="walk-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+          <span>This browser simulation uses fictional accounts. It cannot run PowerShell or change real accounts.</span>
+        </div>
       </div>
     </section>
   </main>

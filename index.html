@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040706">
-  <meta name="description" content="Josh Phillips’ IT and cyber security portfolio. Explore three short practice labs on email, networks and PowerShell.">
+  <meta name="description" content="Josh Phillips’ IT and cyber security portfolio. Explore my PowerShell offboarding project and two short IT practice labs.">
   <title>Josh Phillips | IT &amp; Cyber Security</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body id="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
       <div class="desk" aria-hidden="true"></div>
     </section>
 
-    <!-- Each card opens a short practice lab using the matching key in script.js. -->
+    <!-- Two cards open practice labs. The PowerShell project links to the Skills page. -->
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Featured projects</h2>
@@ -84,19 +84,19 @@
             <span class="detail">Choose how visitors connect to Wi-Fi.</span>
           </span>
         </button>
-        <button class="project" data-lab="shell" aria-haspopup="dialog">
+        <a class="project" href="skills.html#powershell">
           <span class="art terminal" aria-hidden="true"></span>
-          <span class="caption">PowerShell automation
-            <span class="detail">Read a filter and predict its output.</span>
+          <span class="caption">PowerShell offboarding
+            <span class="detail">See how I cut offboarding time from about 15 minutes to 1 minute per account.</span>
           </span>
-        </button>
+        </a>
       </div>
     </section>
 
     <div class="profile">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About me</h2>
-        <p>I’m an IT Senior Service Desk Analyst with seven years in IT. I’m training in cyber defence through a Level 4 apprenticeship. The practice labs above use fictional scenarios.
+        <p>I’m an IT Senior Service Desk Analyst with seven years in IT. I’m training in cyber defence through a Level 4 apprenticeship. The two practice labs use fictional scenarios.
           <a class="profile-link" href="about.html">More about me <span aria-hidden="true">→</span></a>
         </p>
       </section>
@@ -115,13 +115,12 @@
     <a href="#home">Back to top ↑</a>
   </footer>
 
-  <!-- The same accessible dialog is reused for all three examples. -->
+  <!-- Both practice labs share this dialog. -->
   <dialog id="lab" aria-labelledby="lab-title" aria-describedby="scenario">
     <form method="dialog"><button aria-label="Close lab" autofocus>×</button></form>
     <p class="kicker">Practice lab</p>
     <h2 id="lab-title"></h2>
     <p id="scenario"></p>
-    <code id="example" hidden></code>
     <p id="question"></p>
     <div id="choices" role="group" aria-labelledby="question"></div>
     <p id="feedback" role="status"></p>

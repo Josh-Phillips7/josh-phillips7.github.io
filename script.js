@@ -13,18 +13,10 @@ const labs = {
     answers: ['Guest Wi-Fi isolated from the home network', 'A different Wi-Fi name with the same network access', 'The same Wi-Fi password for everyone'],
     correct: 1,
     reason: 'An isolated guest network can provide internet access while keeping local devices separate. A different network name alone does not enforce that separation.'
-  },
-  shell: {
-    scenario: 'A small report contains four rows. Their levels are Info, Error, Warning and Error. Each row represents one event.',
-    code: "$report | Where-Object { $_.Level -eq 'Error' }",
-    question: 'How many rows does this filter return?',
-    answers: ['One row', 'Three rows', 'Two rows'],
-    correct: 3,
-    reason: 'Where-Object tests each row. The second and fourth rows have the level Error, so both pass the filter.'
   }
 };
 
-// The layout switch keeps the same three buttons and changes their styling.
+// The layout switch keeps the same three cards and changes their styling.
 const layout = document.querySelector('#layout');
 const cards = document.querySelector('#cards');
 layout.addEventListener('click', () => {
@@ -34,7 +26,6 @@ layout.addEventListener('click', () => {
 
 // Open a lab, clear any previous answer and populate the dialog.
 const dialog = document.querySelector('#lab');
-const example = document.querySelector('#example');
 const choices = document.querySelector('#choices');
 const feedback = document.querySelector('#feedback');
 
@@ -43,8 +34,6 @@ function openLab(card) {
   document.querySelector('#lab-title').textContent = card.querySelector('.caption').firstChild.textContent.trim();
   document.querySelector('#scenario').textContent = lab.scenario;
   document.querySelector('#question').textContent = lab.question;
-  example.hidden = !lab.code;
-  example.textContent = lab.code || '';
   choices.replaceChildren();
   feedback.textContent = '';
 
@@ -67,6 +56,6 @@ function openLab(card) {
   dialog.scrollTop = 0;
 }
 
-for (const card of document.querySelectorAll('.project')) {
+for (const card of document.querySelectorAll('.project[data-lab]')) {
   card.addEventListener('click', () => openLab(card));
 }
