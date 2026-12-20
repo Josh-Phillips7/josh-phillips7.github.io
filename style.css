@@ -941,3 +941,30 @@ details[open] .duration::after, .award[open] summary::after { transform: transla
 .walk-alt + .walk-alt {margin-top:0}
 .walk-results li { font-size:.94em; }
 .walk-results strong {font-weight:600;}
+
+/* Contact and shared navigation */
+@media(max-width:60rem){
+ nav {gap:1.5vw;flex-wrap:wrap;justify-content:center}
+ nav .github span {display:none}
+}
+@media(max-width:38rem){
+ header.wrap {display:block;padding-block:.8rem}
+ header .logo {display:block;margin:0 auto .6rem}
+ header nav {display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:.3rem;font-size:clamp(.8rem,3.5vw,1rem)}
+ nav .home-link, .footer-github {display:block}
+ nav .github {display:none}
+}
+.reach {display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:7%;min-height:calc(100svh - 11rem);padding:clamp(3rem,7vw,8rem) 0;border-bottom:1px solid var(--line)}
+.reach h1 {font-size:clamp(2.55rem,6.6vw,6.4rem)}
+.reach p {margin-top:1.15em;color:var(--soft);font-size:clamp(1rem,1.4vw,1.35rem);line-height:1.65;max-width:54ch}
+.connect {display:inline-flex;align-items:center;gap:1em;background:var(--green);color:#02150c;padding:.88em 1.3em;border-radius:.5em;margin-top:2rem;font-weight:700}
+.connect:hover {background:white}
+.reach aside {background:radial-gradient(ellipse at top,#04351f,transparent 64%),#0b100e;border:1px solid #315441;border-radius:1rem;overflow:hidden}
+.reach svg {color:var(--green);width:100%}
+.reach dl {margin:0 8% 8%}
+.reach dt {border-top:1px solid var(--line);padding-top:1.2em;color:var(--green);font-weight:600}
+.reach dd {margin:.25rem 0 1em;font-size:clamp(1.1rem,1.7vw,1.6rem);font-weight:650}
+@media(max-width:48rem){
+ .reach {grid-template-columns:1fr;gap:2rem;min-height:0}
+ .reach svg {max-height:9rem}
+}
