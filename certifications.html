@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040706">
+  <meta name="description" content="Josh Phillips’ CompTIA and Microsoft certifications, TryHackMe SOC training and Level 4 Cyber Defender and Responder apprenticeship.">
+  <title>Certifications | Josh Phillips</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .intro-cert {display:grid;grid-template-columns: 3fr 2fr;align-items:center;padding:2rem 0;gap:1rem}
+    .intro-cert h1 {font-size:min(6.8vw,6.3rem);margin:0 0 .22em -.03em}
+    .intro-cert p {max-width:53ch;font-size:clamp(1rem,1.48vw,1.35rem);color:var(--soft);line-height:1.6}
+    .intro-cert svg {width:100%;max-height:18rem;background:radial-gradient(ellipse,#00412860,transparent 68%)}
+    .about-page h2 {font-size:clamp(1.6rem,2.6vw,2.4rem)}
+    .block-cert {padding:2rem 0;--gap:clamp(.85rem,1.35vw,1.4rem)}
+    .block-cert h2 {margin-bottom:1rem}
+    .block-cert .pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .skill-link {display:inline-flex;margin-top:1.5rem}
+    @media(max-width:48rem){
+      .intro-cert {display:block}
+      .intro-cert h1 {font-size:11.3vw}
+      .intro-cert svg {display:none}
+      .block-cert .award-grid {grid-template-columns:1fr}
+    }
+  .verify {display:block;color:var(--green);padding:.7rem 1rem;font-weight:600;text-decoration:underline;text-underline-offset:.24em}
+    .verify:hover {color:white}
+  </style>
+</head>
+<body id="top" class="about-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <!-- The JP monogram links back to the homepage. -->
+    <a class="logo" href="index.html" aria-label="Josh Phillips, home">
+      <svg viewBox="0 0 64 40" fill="currentColor" aria-hidden="true">
+        <path d="M21 0h37l6 10-8 15H39l-5 14h-9l8-22h18l4-6-2-3H16z"/>
+        <path d="M24 10h9l-8 22-7 7H0l5-8h10l3-3z"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <a class="home-link" href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="#top" aria-current="page">Certifications</a>
+      <a class="github" href="https://github.com/Josh-Phillips7" aria-label="Josh Phillips on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.78-.25.78-.55v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.35.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.11-.29-.5-1.46.12-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.45 4.45 0 0 1 1.18 3.1c0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.13v3.15c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="intro-cert">
+      <div>
+        <h1>Certifications<span>.</span></h1>
+        <p>My first qualifications helped me troubleshoot devices and networks on the service desk. TryHackMe’s SOC Level 1 course got me interested in investigating security alerts. I’m now training in cyber defence.</p>
+      </div>
+      <svg viewBox="0 0 500 260" fill="none" stroke="var(--green)" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#166345" stroke="none"/></pattern>
+          <g id="traces" stroke-width="1.5">
+            <path d="M44 92h64l28 28h43M12 142h91l10-10h75M74 186h42l40-40h32M85 52h43l39 39h23"/>
+            <g fill="#09f58a"><circle cx="44" cy="92" r="3"/><circle cx="12" cy="142" r="3"/><circle cx="74" cy="186" r="3"/><circle cx="85" cy="52" r="3"/></g>
+          </g>
+        </defs>
+        <path fill="url(#dots)" stroke="none" d="M0 20h500v220H0z"/>
+        <g opacity=".55"><use href="#traces"/><use href="#traces" transform="translate(500 0) scale(-1 1)"/></g>
+        <circle cx="250" cy="121" r="106" stroke-dasharray="1 6" stroke-width="4" opacity=".38"/>
+        <g stroke-width="3" stroke-linejoin="round" fill="#04281c">
+          <path d="M210 145l-27 87 37-15 20 25 14-77M290 145l27 87-37-15-20 25-14-77"/>
+          <path d="M250 22l23 11 25 4 11 23 17 19-4 25 4 25-17 19-11 23-25 4-23 11-23-11-25-4-11-23-17-19 4-25-4-25 17-19 11-23 25-4z"/>
+          <circle cx="250" cy="104" r="56" fill="#04130c"/>
+          <path d="M222 104l19 19 38-40" stroke-width="10" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+    </section>
+    <section class="block-cert">
+      <h2>Earned certifications</h2>
+      <div class="award-grid pair">
+        <div><details class="award">
+          <summary>
+            <svg class="line-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="5" y="5.5" width="22" height="16" rx="1.75"/>
+              <path d="M5 21.5 2 26a1 1 0 0 0 1 1.5h26a1 1 0 0 0 1-1.5l-3-4.5M13 24.5h6"/>
+            </svg>
+            <span class="qualification">
+              <strong>CompTIA A+</strong>
+              <span class="achieved">Earned</span>
+            </span>
+          </summary>
+          <p>My foundation in IT support, covering computer hardware, operating systems and troubleshooting.</p>
+        </details>
+          <a class="verify" href="https://www.credly.com/badges/1f9e28f3-f9e3-4c9d-a7df-d08d95c58087" target="_blank" rel="noopener noreferrer" aria-label="Verify on Credly – CompTIA A+ (opens in a new tab)">Verify on Credly ↗</a></div>
+        <div><details class="award">
+          <summary>
+            <svg class="line-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="11" y="2" width="10" height="8" rx="1.5"/>
+              <rect x="2" y="21" width="10" height="8" rx="1.5"/>
+              <rect x="20" y="21" width="10" height="8" rx="1.5"/>
+              <path d="M16 10v6M7 21v-5h18v5"/>
+            </svg>
+            <span class="qualification">
+              <strong>CompTIA Network+</strong>
+              <span class="achieved">Earned</span>
+            </span>
+          </summary>
+          <p>Networking fundamentals, including how devices communicate and how to troubleshoot connectivity problems.</p>
+        </details>
+          <a class="verify" href="https://www.credly.com/badges/ad96c60f-e6d7-421e-93eb-1a9f98a03c4d" target="_blank" rel="noopener noreferrer" aria-label="Verify on Credly – CompTIA Network+ (opens in a new tab)">Verify on Credly ↗</a></div>
+        <div><details class="award">
+          <summary>
+            <svg class="line-icon" aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="10" rx="2"/><rect x="3" y="18" width="26" height="10" rx="2"/><path d="M8 9h3m-3 14h3"/></svg>
+            <span class="qualification"><strong>CompTIA IT Operations Specialist (CIOS)</strong><span class="achieved">Earned</span></span>
+          </summary>
+          <p>I earned this stackable certification by combining CompTIA A+ and Network+. It brings together the device and network troubleshooting skills I use on the service desk.</p>
+        </details>
+          <a class="verify" href="https://www.credly.com/badges/4530527f-821a-4fea-ac96-774ac1c1adfd" target="_blank" rel="noopener noreferrer" aria-label="Verify on Credly – CompTIA IT Operations Specialist (CIOS) (opens in a new tab)">Verify on Credly ↗</a></div>
+        <div><details class="award">
+          <summary>
+            <svg class="line-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M9 26a7 7 0 0 1-1-13.9A9.5 9.5 0 0 1 26.5 15 5.6 5.6 0 0 1 25 26Z"/>
+            </svg>
+            <span class="qualification">
+              <strong>Microsoft Azure AI Fundamentals <span class="exam">(AI-900)</span></strong>
+              <span class="achieved">Earned</span>
+            </span>
+          </summary>
+          <p>AI-900 covered the basics of artificial intelligence and the AI services available in Microsoft Azure.</p>
+        </details>
+          <a class="verify" href="https://learn.microsoft.com/en-us/users/joshuaphillips-1089/credentials/a7760341b247670a?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Verify on Microsoft Learn – Microsoft Azure AI Fundamentals (AI-900) (opens in a new tab)">Verify on Microsoft Learn ↗</a></div>
+      </div>
+    </section>
+    <section class="block-cert">
+      <h2>Current apprenticeship</h2>
+      <details open class="award apprenticeship">
+        <summary>
+          <svg class="line-icon" aria-hidden="true"><use href="#book"/></svg>
+          <span class="qualification">
+            <strong>Level 4 Cyber Defender and Responder Apprenticeship</strong>
+            <span class="expected">Expected <time datetime="2027-04">April 2027</time></span>
+          </span>
+          <span class="in-progress">In progress</span>
+        </summary>
+        <p>I took this opportunity to learn directly from cyber security professionals. The apprenticeship is giving me hands-on experience with Microsoft Defender, Qualys and Sumo Logic.</p>
+      </details>
+    </section>
+    <section class="block-cert">
+      <h2>Completed training</h2>
+      <div class="award-grid pair">
+        <details class="award">
+          <summary>
+            <svg class="line-icon" aria-hidden="true"><use href="#book"/></svg>
+            <span class="qualification">
+              <strong>TryHackMe SOC Level 1</strong>
+              <span class="achieved">Course completed</span>
+            </span>
+          </summary>
+          <p>This course introduced me to the work of a security operations centre (SOC). It made me want to learn more about defensive security from people working in the field.</p>
+        </details>
+        <details class="award">
+          <summary>
+            <svg class="line-icon" aria-hidden="true"><use href="#cap"/></svg>
+            <span class="qualification">
+              <strong>Level 3 IT Apprenticeship</strong>
+              <span class="achieved">Completed</span>
+            </span>
+          </summary>
+          <p>My first year in IT combined workplace experience with technical training. I moved into a service desk role afterwards.</p>
+        </details>
+      </div>
+    </section>
+    <section class="block-cert">
+      <h2>Next goal</h2>
+      <details class="award">
+          <summary>
+            <svg class="line-icon" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M16 2c4 3 8 4.5 12 5v8c0 7-4.5 12-12 15C8.5 27 4 22 4 15V7c4-.5 8-2 12-5Z"/>
+            </svg>
+            <span class="qualification">
+              <strong>CompTIA Security+</strong>
+              <span class="planned">Planned</span>
+            </span>
+          </summary>
+          <p>I plan to take Security+ to build on the networking skills I gained through Network+ as I work towards a full-time cyber security role.</p>
+        </details>
+      <a class="skill-link" href="skills.html">See how I use these skills <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Josh Phillips</span>
+    <a class="footer-github" href="https://github.com/Josh-Phillips7">GitHub</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <!-- Reusable icons. All text above is ordinary, editable HTML. -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="cap" viewBox="0 0 32 32">
+      <path d="m1.5 12 14.5-7 14.5 7L16 19zM7 15v8q9 7 18 0v-8m5-2.5v9"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 32 32">
+      <path d="M16 8C12 5 7 4.5 2 6v20c5-1.5 10-1 14 2 4-3 9-3.5 14-2V6c-5-1.5-10-1-14 2Zm0 0v20"/>
+    </symbol>
+  </svg>
+</body>
+</html>
