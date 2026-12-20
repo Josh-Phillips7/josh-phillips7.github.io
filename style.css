@@ -608,3 +608,237 @@ details[open] .duration::after, .award[open] summary::after { transform: transla
   .timeline .job { font-size: 1.05rem; }
   .about-page h2 { font-size: 1.52rem; }
 }
+
+/* Skills page. The header, footer, colours and type match the other two pages. */
+.skills-page main > section { border-bottom: 1px solid #505954; }
+.skills-page h2 { font-size: clamp(1.75rem, 3.4vw, 3.15rem); letter-spacing: -.045em; }
+.skills-intro {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  overflow: hidden;
+}
+.skills-copy { position: relative; z-index: 1; padding: clamp(2.1rem, 3.6vw, 3.7rem) 0; }
+.skills-copy h1 { margin: 0 0 .2em -.04em; font-size: clamp(3rem, 6.8vw, 6.5rem); }
+.skills-copy p {
+  max-width: 40ch;
+  color: #e0e3e1;
+  font-size: clamp(1.08rem, 1.82vw, 1.68rem);
+  line-height: 1.42;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+.skills-copy p + p, .demo-copy p { margin-top: .85em; }
+.skills-copy a {
+  width: fit-content;
+  margin-top: 1.5em;
+  font-size: clamp(1rem, 1.3vw, 1.22rem);
+  min-height: 2.8rem;
+  text-align: center;
+}
+.skills-art {
+  display: block;
+  width: 117%;
+  height: auto;
+  margin-left: -10%;
+  mask-image: linear-gradient(to right, transparent, black 15%, black 86%, transparent 94%);
+}
+.skill-section {
+  --size: clamp(2.15rem, 3.3vw, 3.1rem);
+  --pad: clamp(1.7rem, 3.2vw, 3.2rem);
+  --body-size: clamp(1rem, 1.36vw, 1.26rem);
+  padding-block: var(--pad);
+  font-size: var(--body-size);
+}
+.skill-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.skill-link { display: inline-flex; gap: .45em; color: var(--green); font-size: var(--body-size); font-weight: 550; }
+.skill-link:hover, .skill-link:focus-visible { color: var(--text); text-decoration: underline; text-underline-offset: .23em; }
+.support-areas, .tool-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(1.4rem, 2.2vw, 2.2rem);
+}
+.support-areas > div { padding-right: clamp(1rem, 2.35vw, 2.3rem); }
+.support-areas > div + div { padding-left: clamp(1rem, 2.35vw, 2.3rem); border-left: 1px solid var(--line); }
+.support-areas > div:last-child { padding-right: 0; }
+.support-areas h3 {
+  margin: .7em 0 .45em;
+  font-size: clamp(1.3rem, 1.95vw, 1.85rem);
+  line-height: 1.23;
+  letter-spacing: -.03em;
+}
+.support-areas p, .training-intro, .tool-list p, .demo-copy p {
+  color: var(--soft);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+/* Training examples use native disclosure controls and work with the keyboard. */
+.training-intro { max-width: 86ch; margin-top: .9em; }
+.tool-list { gap: clamp(.95rem, 1.45vw, 1.4rem); align-items: start; }
+.tool-list details {
+  --space: clamp(.9rem, 1.45vw, 1.5rem);
+  border: 1px solid #505954;
+  background: linear-gradient(115deg, #111513, #0b0d0c);
+  border-radius: .8rem;
+}
+.tool-list summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(.7rem, 1.05vw, 1rem);
+  align-items: center;
+  padding: var(--space);
+  min-height: clamp(7rem, 9.3vw, 8.75rem);
+  cursor: pointer;
+  list-style: none;
+  border-radius: .75rem;
+}
+.tool-list summary::-webkit-details-marker { display: none; }
+.tool-list summary span { font-size: clamp(.95rem, 1.21vw, 1.12rem); line-height: 1.33; color: var(--soft); overflow-wrap: anywhere; }
+.tool-list summary strong {
+  display: block;
+  margin-bottom: .32em;
+  color: var(--text);
+  font-size: clamp(1.06rem, 1.53vw, 1.45rem);
+  letter-spacing: -.026em;
+  line-height: 1.23;
+}
+.tool-list summary::after {
+  content: "";
+  width: .48em;
+  height: .48em;
+  margin-right: .2em;
+  border: solid var(--soft);
+  border-width: 0 .11em .11em 0;
+  transform: translateY(-.12em) rotate(45deg);
+}
+.tool-list details[open], .tool-list details:hover, .tool-list summary:hover::after { border-color: var(--green); }
+.tool-list details[open] summary::after { border-color: var(--green); transform: translateY(.12em) rotate(225deg); }
+.tool-list p {
+  margin-inline: var(--space);
+  border-top: 1px solid var(--line);
+  padding-block: 1em 1.15em;
+  font-size: clamp(1rem, 1.22vw, 1.18rem);
+}
+
+/* The filter only changes the visibility of fictional rows on this page. */
+.powershell-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.6rem, 5vw, 4.75rem);
+}
+.demo-copy h2 { text-wrap: balance; }
+.demo-copy p strong { color: var(--text); }
+.demo-copy code { color: var(--green); font-size: .94em; }
+.demo-copy a { margin-top: 1.25em; }
+.skills-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.event-report {
+  --inset: clamp(1rem, 1.65vw, 1.65rem);
+  position: relative;
+  border: 1px solid #415d4e;
+  border-radius: .85rem;
+  background: #0b100d;
+  overflow: hidden;
+  font-size: clamp(.97rem, 1.21vw, 1.12rem);
+}
+.report-bar, .report-bar label { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; }
+.report-bar {
+  justify-content: space-between;
+  padding: .5rem var(--inset);
+  background: #10241a;
+  border-bottom: 1px solid #28513b;
+}
+.report-bar > span { font-size: 1.08em; font-weight: 680; letter-spacing: -.016em; }
+.report-bar label { cursor: pointer; min-height: 2.75rem; border-radius: .32rem; }
+.filter-switch {
+  display: flex;
+  align-items: center;
+  width: 2.85rem;
+  height: 1.6rem;
+  border-radius: 1.5rem;
+  padding: .2rem;
+  background: #49554e;
+  box-shadow: inset 0 0 0 1px #7e9286;
+}
+.filter-switch::before { content: ""; width: 1.2rem; height: 1.2rem; background: white; border-radius: 50%; }
+#errors-only:focus-visible ~ .report-bar label { outline: 3px solid white; outline-offset: 3px; }
+#errors-only:checked ~ .report-bar .filter-switch { background: var(--green); box-shadow: none; }
+#errors-only:checked ~ .report-bar .filter-switch::before { margin-left: auto; background: #03170d; }
+.command-line {
+  display: flex;
+  gap: .75em;
+  padding: 1.1em var(--inset);
+  background: #030705;
+  color: var(--green);
+  font: 550 clamp(.93rem, 1.11vw, 1.08rem)/1.65 ui-monospace, Consolas, monospace;
+}
+.command-line code { font: inherit; overflow-wrap: anywhere; }
+.command-line > span { color: #94b7a5; user-select: none; }
+#event-table {
+  width: calc(100% - var(--inset) * 2);
+  border-collapse: collapse;
+  margin: .4rem var(--inset) 0;
+  text-align: left;
+}
+#event-table th, #event-table td { border-bottom: 1px solid #29372f; padding: .69em .8em .69em 0; }
+#event-table th:last-child, #event-table td:last-child { padding-right: 0; }
+#event-table th { color: #afc5b9; font-size: .9em; font-weight: 550; }
+#event-table td:first-child { color: var(--soft); font-variant-numeric: tabular-nums; }
+#event-table .info td:nth-child(2) { color: #90e9be; }
+#event-table .error td:nth-child(2) { color: #ffc783; }
+#event-count { color: #b4cabb; padding: 1em var(--inset); font-size: .9em; }
+.event-report .when-filtered { display: none; }
+#errors-only:checked ~ * .when-filtered { display: inline; }
+#errors-only:checked ~ * .when-all, #errors-only:checked ~ table .info { display: none; }
+
+@media (max-width: 58rem) {
+  .powershell-demo { grid-template-columns: minmax(0, 1fr); }
+  .tool-list { grid-template-columns: minmax(0, 1fr); }
+  .tool-list summary { min-height: 5.75rem; gap: 1.1rem; }
+  .tool-list details { --space: 1.05rem; }
+  .tool-list summary strong { font-size: 1.17rem; }
+}
+@media (max-width: 48rem) {
+  .skills-intro { grid-template-columns: minmax(0, 1fr); }
+  .skills-copy { padding: 2rem 0 0; }
+  .skills-copy h1 { font-size: clamp(3.15rem, 11.8vw, 4.25rem); margin-bottom: .3em; }
+  .skills-copy p { max-width: 52ch; font-size: clamp(1.06rem, 3vw, 1.28rem); }
+  .skills-art { justify-self: center; width: min(108%, 29rem); margin: 1rem 0 0; mask-image: none; }
+  .skill-heading { align-items: flex-start; flex-direction: column; }
+  .skill-link { padding-block: .35rem; }
+  .support-areas { grid-template-columns: minmax(0, 1fr); margin-top: .4rem; }
+  .support-areas > div, .support-areas > div + div {
+    display: grid;
+    grid-template-columns: var(--size) minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 1.3rem 0;
+    border-left: none;
+  }
+  .support-areas > div + div { border-top: 1px solid #2b372f; }
+  .support-areas > div:last-child { padding-bottom: 0; }
+  .support-areas .line-icon { grid-row: span 2; }
+  .support-areas h3 { margin: .1em 0 .45em; }
+  .training-intro { margin-top: .55em; }
+  .skills-page h2 { font-size: clamp(1.68rem, 6.45vw, 2.2rem); }
+}
+@media (max-width: 27rem) {
+  .skills-copy a { padding-inline: 1em; }
+  .tool-list summary { gap: .7rem; }
+  .tool-list summary strong { font-size: 1.09rem; }
+  .tool-list details { --space: .9rem; }
+  .event-report { --inset: .8rem; font-size: .92rem; }
+  .report-bar { gap: .15rem .45rem; }
+  .report-bar > span { font-size: 1.02em; }
+  #event-table :is(th,td) { padding-right: .55em; }
+  #event-table td:last-child { overflow-wrap: anywhere; }
+}
