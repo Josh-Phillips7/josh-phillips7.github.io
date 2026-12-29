@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040706">
-  <meta name="description" content="Josh Phillips’ IT and cyber security portfolio. Explore my PowerShell offboarding project and two short IT practice labs.">
+  <meta name="description" content="Josh Phillips’ IT and cyber security portfolio. Explore my PowerShell offboarding project.">
   <title>Josh Phillips | IT &amp; Cyber Security</title>
   <link rel="canonical" href="https://josh-phillips7.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://josh-phillips7.github.io/">
   <meta property="og:title" content="Josh Phillips | IT &amp; Cyber Security">
-  <meta property="og:description" content="Josh Phillips’ IT and cyber security portfolio. Explore my PowerShell offboarding project and two short IT practice labs.">
+  <meta property="og:description" content="Josh Phillips’ IT and cyber security portfolio. Explore my PowerShell offboarding project.">
   <meta property="og:site_name" content="Josh Phillips">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://josh-phillips7.github.io/portfolio-share.jpg">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Josh Phillips, IT and Cyber Security. Green JP logo beside a dual-monitor workstation.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Josh Phillips | IT &amp; Cyber Security">
-  <meta name="twitter:description" content="Josh Phillips’ IT and cyber security portfolio. Explore my PowerShell offboarding project and two short IT practice labs.">
+  <meta name="twitter:description" content="Josh Phillips’ IT and cyber security portfolio. Explore my PowerShell offboarding project.">
   <meta name="twitter:image" content="https://josh-phillips7.github.io/portfolio-share.jpg">
   <meta name="twitter:image:alt" content="Josh Phillips, IT and Cyber Security. Green JP logo beside a dual-monitor workstation.">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
@@ -28,7 +28,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 
   <link rel="stylesheet" href="style.css?v=5">
-  <script src="script.js?v=4" defer></script>
+
+  <style>
+    .coming {grid-column:span 2;display:grid;place-content:center;text-align:center;gap:.4rem;padding:2rem 1rem;background:linear-gradient(120deg,#101412,#07150e);border:1px dashed #38604c;border-radius:.8rem;font-size:clamp(1.1rem,2vw,1.65rem);font-weight:600}
+    .coming span {color:var(--green);letter-spacing:.25em}
+    @media(max-width:46rem){.coming{grid-column:auto}}
+  </style>
 </head>
 <body id="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -76,44 +81,26 @@
       <div class="desk" aria-hidden="true"></div>
     </section>
 
-    <!-- Two cards open practice labs. The PowerShell project links to the Projects page. -->
     <section id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">Featured projects</h2>
-        <button id="layout" type="button" aria-controls="cards">
-          <span>View as list</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path class="rows" d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/>
-            <path class="grid" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
-          </svg>
-        </button>
+
       </div>
       <div id="cards">
-        <button class="project" data-lab="email" aria-haspopup="dialog">
-          <span class="art envelope" aria-hidden="true"></span>
-          <span class="caption">Phishing investigation
-            <span class="detail">Check a suspicious payroll message.</span>
-          </span>
-        </button>
-        <button class="project" data-lab="network" aria-haspopup="dialog">
-          <span class="art servers" aria-hidden="true"></span>
-          <span class="caption">Home network lab
-            <span class="detail">Choose how visitors connect to Wi-Fi.</span>
-          </span>
-        </button>
         <a class="project" href="projects.html#powershell">
           <span class="art terminal" aria-hidden="true"></span>
           <span class="caption">PowerShell offboarding
             <span class="detail">See how I cut offboarding time from about 15 minutes to 1 minute per account.</span>
           </span>
         </a>
+        <p class="coming"><span aria-hidden="true">•••</span>More projects coming soon</p>
       </div>
     </section>
 
     <div class="profile">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About me</h2>
-        <p>I’m an IT Senior Service Desk Analyst with seven years in IT. I’m training in cyber defence through a Level 4 apprenticeship. The two practice labs use fictional scenarios.
+        <p>I’m an IT Senior Service Desk Analyst with seven years in IT. I’m training in cyber defence through a Level 4 apprenticeship.
           <a class="profile-link" href="about.html">More about me <span aria-hidden="true">→</span></a>
         </p>
       </section>
@@ -132,15 +119,6 @@
     <a href="#home">Back to top ↑</a>
   </footer>
 
-  <!-- Both practice labs share this dialog. -->
-  <dialog id="lab" aria-labelledby="lab-title" aria-describedby="scenario">
-    <form method="dialog"><button aria-label="Close lab" autofocus>×</button></form>
-    <p class="kicker">Practice lab</p>
-    <h2 id="lab-title"></h2>
-    <p id="scenario"></p>
-    <p id="question"></p>
-    <div id="choices" role="group" aria-labelledby="question"></div>
-    <p id="feedback" role="status"></p>
-  </dialog>
+
 </body>
 </html>
